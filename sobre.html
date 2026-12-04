@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre e Contato — EducaIF</title>
+  <link rel="icon" type="image/png" href="Referencias/imagens/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --laranja: #F68C22;
+      --laranja-claro: #FAAE63;
+      --laranja-escuro: #EA8826;
+      --azul: #0462C5;
+      --perigo: #FF0000;
+      --sucesso: #62D738;
+      --titulo: #282828;
+      --texto: #302F2F;
+      --cinza: #EAE8E8;
+      --branco: #FFFFFF;
+      --preto: #000000;
+      --fonte: 'Montserrat', Arial, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--fonte);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--texto);
+      background-color: var(--branco);
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: var(--fonte);
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: 84%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--preto);
+    }
+
+    h2 {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--preto);
+    }
+
+    h3 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--preto);
+    }
+
+    .btn-primario {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 32px;
+      background-color: var(--laranja);
+      color: var(--titulo);
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-primario:hover {
+      background-color: var(--laranja-claro);
+    }
+
+    .btn-primario:active {
+      background-color: var(--laranja-escuro);
+    }
+
+    .cabecalho {
+      background-color: var(--branco);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .cabecalho-conteudo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 84px;
+      padding: 12px 0;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-header {
+      height: 56px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .menu-desktop {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .menu-desktop a {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--titulo);
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .menu-desktop a:hover,
+    .menu-desktop a.ativo {
+      color: var(--azul);
+      border-bottom-color: var(--azul);
+    }
+
+    .acoes-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .acoes-header .btn-primario {
+      padding: 12px 34px;
+    }
+
+    .usuario-saudacao {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--titulo);
+    }
+
+    .btn-sair {
+      padding: 10px 18px;
+      background-color: var(--branco);
+      color: var(--azul);
+      border: 1.5px solid var(--azul);
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-sair:hover {
+      background-color: var(--azul);
+      color: var(--branco);
+    }
+
+    .btn-hamburguer {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background-color: transparent;
+      border: none;
+      color: var(--titulo);
+      padding: 4px;
+    }
+
+    .menu-mobile {
+      display: none;
+      background-color: var(--branco);
+      border-top: 1px solid var(--cinza);
+      padding: 16px 5% 24px;
+    }
+
+    .menu-mobile.aberto {
+      display: block;
+    }
+
+    .menu-mobile-lista {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .menu-mobile-lista a {
+      display: block;
+      padding: 12px 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--titulo);
+      border-bottom: 1px solid var(--cinza);
+    }
+
+    .menu-mobile-lista a.ativo {
+      color: var(--azul);
+    }
+
+    .menu-mobile-acoes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-mobile-acoes .btn-primario,
+    .menu-mobile-acoes .btn-sair {
+      width: 100%;
+    }
+
+    .secao-sobre-hero {
+      padding: 40px 0 44px;
+    }
+
+    .sobre-hero-box {
+      background-color: var(--cinza);
+      border-radius: 4px;
+      padding: 48px 56px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .sobre-hero-texto h1 {
+      margin-bottom: 14px;
+    }
+
+    .sobre-hero-subtitulo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--titulo);
+      margin-bottom: 16px;
+    }
+
+    .sobre-hero-descricao {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--texto);
+      margin-bottom: 28px;
+    }
+
+    .sobre-hero-moldura {
+      background-color: var(--branco);
+      padding: 16px;
+      border-radius: 6px;
+    }
+
+    .sobre-hero-imagem {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .secao-quem-somos {
+      padding: 12px 0 44px;
+    }
+
+    .secao-quem-somos h2 {
+      margin-bottom: 16px;
+    }
+
+    .secao-quem-somos p {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--texto);
+      max-width: 900px;
+    }
+
+    .secao-numeros {
+      padding-bottom: 56px;
+    }
+
+    .numeros-box {
+      background-color: var(--azul);
+      border-radius: 4px;
+      padding: 40px 48px 48px;
+    }
+
+    .numeros-box h2 {
+      color: var(--branco);
+      margin-bottom: 28px;
+    }
+
+    .numeros-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .numero-card {
+      background-color: var(--branco);
+      border-radius: 6px;
+      padding: 28px 24px;
+    }
+
+    .numero-valor {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--azul);
+      margin-bottom: 10px;
+    }
+
+    .numero-rotulo {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--titulo);
+    }
+
+    .secao-contato {
+      padding: 12px 0 80px;
+      scroll-margin-top: 100px;
+    }
+
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .contato-info h2 {
+      margin-bottom: 14px;
+    }
+
+    .contato-subtitulo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--titulo);
+      margin-bottom: 12px;
+    }
+
+    .contato-descricao {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--texto);
+      margin-bottom: 36px;
+    }
+
+    .contato-bloco-titulo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--titulo);
+      margin-bottom: 10px;
+    }
+
+    .contato-email {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--azul);
+      margin-bottom: 8px;
+    }
+
+    .contato-email:hover {
+      text-decoration: underline;
+    }
+
+    .contato-horario {
+      font-size: 14px;
+      color: var(--texto);
+    }
+
+    .form-contato {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .campo-grupo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .campo-grupo label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--titulo);
+    }
+
+    .campo-controle {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      color: var(--texto);
+      background-color: var(--branco);
+      border: 1px solid #4A4A4A;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .campo-controle::placeholder {
+      color: #6E6E6E;
+    }
+
+    .campo-controle:focus {
+      border-color: var(--azul);
+      border-width: 1.5px;
+    }
+
+    .campo-textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-contato .btn-primario {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .mensagem-feedback {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .mensagem-feedback.sucesso {
+      display: block;
+      background-color: #EAFAEA;
+      border: 1px solid var(--sucesso);
+      color: #1F5712;
+    }
+
+    .mensagem-feedback.erro {
+      display: block;
+      background-color: #FFF0F0;
+      border: 1px solid var(--perigo);
+      color: #A80000;
+    }
+
+    .rodape {
+      background-color: var(--titulo);
+      color: var(--branco);
+      padding: 56px 0;
+    }
+
+    .rodape-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .rodape-marca {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .logo-footer {
+      width: 170px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .rodape-slogan {
+      font-size: 14px;
+      color: var(--cinza);
+      max-width: 220px;
+    }
+
+    .rodape-bloco-titulo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--branco);
+      margin-bottom: 14px;
+    }
+
+    .rodape-canais {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .canal-icone {
+      width: 48px;
+      height: 48px;
+      background-color: var(--branco);
+      color: var(--titulo);
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .canal-icone:hover {
+      background-color: var(--laranja);
+      color: var(--branco);
+    }
+
+    .rodape-redes {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rede-icone {
+      width: 40px;
+      height: 40px;
+      background-color: var(--branco);
+      color: var(--titulo);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .rede-icone:hover {
+      background-color: var(--laranja);
+      color: var(--branco);
+    }
+
+    .rodape-links {
+      list-style: disc;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .rodape-links a {
+      font-size: 14px;
+      color: var(--cinza);
+      transition: color 0.2s ease;
+    }
+
+    .rodape-links a:hover {
+      color: var(--laranja);
+    }
+
+    .btn-suporte {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background-color: var(--branco);
+      color: var(--titulo);
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-suporte:hover {
+      background-color: var(--cinza);
+    }
+
+    .sub-rodape {
+      background-color: var(--branco);
+      padding: 20px 16px;
+      text-align: center;
+      border-top: 1px solid var(--cinza);
+    }
+
+    .sub-rodape-conteudo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-subrodape {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .sub-rodape p {
+      font-size: 13px;
+      color: var(--texto);
+    }
+
+    @media (max-width: 1024px) {
+      .container {
+        width: 90%;
+      }
+
+      .menu-desktop {
+        gap: 24px;
+      }
+
+      .sobre-hero-box {
+        padding: 36px;
+        gap: 32px;
+      }
+
+      .numeros-box {
+        padding: 34px 32px 40px;
+      }
+
+      .contato-grid {
+        gap: 36px;
+      }
+
+      .rodape-grid {
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: 90%;
+      }
+
+      .cabecalho-conteudo {
+        min-height: 70px;
+      }
+
+      .logo-header {
+        height: 40px;
+      }
+
+      .menu-desktop,
+      .acoes-header {
+        display: none;
+      }
+
+      .btn-hamburguer {
+        display: inline-flex;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      .secao-sobre-hero {
+        padding: 24px 0 32px;
+      }
+
+      .sobre-hero-box {
+        grid-template-columns: 1fr;
+        padding: 28px 24px;
+        gap: 24px;
+      }
+
+      .numeros-box {
+        padding: 30px 24px 34px;
+      }
+
+      .numeros-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .contato-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .secao-contato {
+        padding-bottom: 56px;
+      }
+
+      .rodape {
+        padding: 44px 0;
+      }
+
+      .rodape-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 32px;
+      }
+
+      .rodape-marca {
+        align-items: center;
+      }
+
+      .rodape-canais,
+      .rodape-redes {
+        justify-content: center;
+      }
+
+      .rodape-links {
+        display: inline-flex;
+        text-align: left;
+        margin: 0 auto 24px;
+      }
+
+      .rodape-coluna-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .sobre-hero-box {
+        padding: 24px 18px;
+      }
+
+      .sobre-hero-texto h1 {
+        font-size: 28px;
+      }
+
+      .sobre-hero-texto .btn-primario {
+        width: 100%;
+      }
+
+      .numeros-box {
+        padding: 26px 18px 30px;
+      }
+
+      .numero-valor {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo-link" aria-label="Página inicial do EducaIF">
+        <img
+          src="Referencias/imagens/logo-educaIF-horizontal-color.png"
+          alt="EducaIF — Ambiente Virtual de Aprendizagem"
+          class="logo-header"
+        >
+      </a>
+
+      <nav aria-label="Menu principal">
+        <ul class="menu-desktop">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="cursos.html">Cursos</a></li>
+          <li><a href="sobre.html" class="ativo" id="linkSobreDesktop">Sobre</a></li>
+          <li><a href="#contato" id="linkContatoDesktop">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="acoes-header" id="acoesHeaderDesktop">
+        <a href="login.html" class="btn-primario">Entrar</a>
+      </div>
+
+      <button
+        type="button"
+        class="btn-hamburguer"
+        id="btnMenuMobile"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="menuMobile"
+      >
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="menu-mobile" id="menuMobile" aria-label="Menu mobile">
+      <ul class="menu-mobile-lista">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="cursos.html">Cursos</a></li>
+        <li><a href="sobre.html" class="ativo">Sobre</a></li>
+        <li><a href="#contato" id="linkContatoMobile">Contato</a></li>
+      </ul>
+      <div class="menu-mobile-acoes" id="acoesHeaderMobile">
+        <a href="login.html" class="btn-primario">Entrar</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="secao-sobre-hero" aria-labelledby="tituloSobre">
+      <div class="container">
+        <div class="sobre-hero-box">
+          <div class="sobre-hero-texto">
+            <h1 id="tituloSobre">Sobre a EducaIF</h1>
+            <p class="sobre-hero-subtitulo">Nossa escola, educação para todos.</p>
+            <p class="sobre-hero-descricao">
+              Conheça nossa proposta de ensino e descubra novas possibilidades de aprendizado em um ambiente virtual simples, acolhedor e acessível.
+            </p>
+            <a href="cursos.html" class="btn-primario">Conheça os cursos</a>
+          </div>
+
+          <div class="sobre-hero-moldura">
+            <img
+              src="imagens/hero-2.jpg"
+              alt="Instrutora orientando estudantes em ambiente educacional do EducaIF"
+              class="sobre-hero-imagem"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-quem-somos" aria-labelledby="tituloQuemSomos">
+      <div class="container">
+        <h2 id="tituloQuemSomos">Quem somos</h2>
+        <p>
+          A EducaIF é uma proposta de ambiente educacional que aproxima estudantes e instrutores. Nosso objetivo é facilitar o acesso ao conhecimento e incentivar o desenvolvimento de novas habilidades por meio de cursos organizados em módulos claros e atividades práticas.
+        </p>
+      </div>
+    </section>
+
+    <section class="secao-numeros" aria-labelledby="tituloNumeros">
+      <div class="container">
+        <div class="numeros-box">
+          <h2 id="tituloNumeros">Nossa escola em números</h2>
+
+          <div class="numeros-grid">
+            <article class="numero-card">
+              <p class="numero-valor">20</p>
+              <p class="numero-rotulo">Salas ativas</p>
+            </article>
+
+            <article class="numero-card">
+              <p class="numero-valor">3</p>
+              <p class="numero-rotulo">Cursos disponíveis</p>
+            </article>
+
+            <article class="numero-card">
+              <p class="numero-valor">300+</p>
+              <p class="numero-rotulo">Estudantes</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-contato" id="contato" aria-labelledby="tituloContato">
+      <div class="container">
+        <div class="contato-grid">
+          <div class="contato-info">
+            <h2 id="tituloContato">Fale conosco</h2>
+            <p class="contato-subtitulo">Tem alguma dúvida ou sugestão?</p>
+            <p class="contato-descricao">
+              Envie sua mensagem pelo formulário ao lado.<br>
+              Estamos à disposição para ajudar.
+            </p>
+
+            <h3 class="contato-bloco-titulo">Contato</h3>
+            <a href="mailto:contato@educaif.edu.br" class="contato-email">contato@educaif.edu.br</a>
+            <p class="contato-horario">Segunda a sexta, das 08h às 18h</p>
+          </div>
+
+          <form class="form-contato" id="formContato" novalidate>
+            <div class="campo-grupo">
+              <label for="contatoNome">Nome</label>
+              <input
+                type="text"
+                id="contatoNome"
+                class="campo-controle"
+                placeholder="Digite seu nome"
+                required
+              >
+            </div>
+
+            <div class="campo-grupo">
+              <label for="contatoEmail">E-mail</label>
+              <input
+                type="email"
+                id="contatoEmail"
+                class="campo-controle"
+                placeholder="Digite seu e-mail"
+                required
+              >
+            </div>
+
+            <div class="campo-grupo">
+              <label for="contatoAssunto">Assunto</label>
+              <input
+                type="text"
+                id="contatoAssunto"
+                class="campo-controle"
+                placeholder="Informe o assunto"
+                required
+              >
+            </div>
+
+            <div class="campo-grupo">
+              <label for="contatoMensagem">Mensagem</label>
+              <textarea
+                id="contatoMensagem"
+                class="campo-controle campo-textarea"
+                placeholder="Escreva sua mensagem"
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-primario">Enviar mensagem</button>
+
+            <div class="mensagem-feedback" id="feedbackContato" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-grid">
+      <div class="rodape-marca">
+        <img
+          src="Referencias/imagens/logo-educaIF-vertical-white.png"
+          alt="EducaIF — Ambiente Virtual de Aprendizagem"
+          class="logo-footer"
+        >
+        <p class="rodape-slogan">Nossa escola, educação para todos...</p>
+      </div>
+
+      <div>
+        <h3 class="rodape-bloco-titulo">Fale conosco</h3>
+        <div class="rodape-canais">
+          <a href="#contato" class="canal-icone" aria-label="Enviar e-mail pelo formulário de contato" title="E-mail">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </a>
+          <a href="#contato" class="canal-icone" aria-label="Atendimento telefônico" title="Telefone">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </a>
+          <a href="#contato" class="canal-icone" aria-label="Enviar mensagem" title="Mensagem">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </a>
+        </div>
+
+        <h3 class="rodape-bloco-titulo">Siga nossas redes</h3>
+        <div class="rodape-redes">
+          <a href="#contato" class="rede-icone" aria-label="Instagram do EducaIF" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="#contato" class="rede-icone" aria-label="Facebook do EducaIF" title="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+          <a href="#contato" class="rede-icone" aria-label="LinkedIn do EducaIF" title="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+          <a href="#contato" class="rede-icone" aria-label="YouTube do EducaIF" title="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="rodape-coluna-links">
+        <h3 class="rodape-bloco-titulo">Links importantes</h3>
+        <ul class="rodape-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="cursos.html">Catálogo de cursos</a></li>
+          <li><a href="sobre.html">Sobre a EducaIF</a></li>
+          <li><a href="login.html">Acessar minha conta</a></li>
+        </ul>
+
+        <a href="#contato" class="btn-suporte">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+          </svg>
+          <span>Falar com suporte</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sub-rodape">
+    <div class="sub-rodape-conteudo">
+      <img
+        src="Referencias/imagens/logo-educaIF-horizontal-color.png"
+        alt="EducaIF"
+        class="logo-subrodape"
+      >
+      <p>Todos os direitos reservados</p>
+    </div>
+  </div>
+
+  <script>
+    const btnMenuMobile = document.getElementById('btnMenuMobile');
+    const menuMobile = document.getElementById('menuMobile');
+    const linkContatoMobile = document.getElementById('linkContatoMobile');
+
+    btnMenuMobile.addEventListener('click', function () {
+      const aberto = menuMobile.classList.toggle('aberto');
+      btnMenuMobile.setAttribute('aria-expanded', String(aberto));
+      btnMenuMobile.setAttribute('aria-label', aberto ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+    });
+
+    linkContatoMobile.addEventListener('click', function () {
+      menuMobile.classList.remove('aberto');
+      btnMenuMobile.setAttribute('aria-expanded', 'false');
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 768 && menuMobile.classList.contains('aberto')) {
+        menuMobile.classList.remove('aberto');
+        btnMenuMobile.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    const formContato = document.getElementById('formContato');
+    const feedbackContato = document.getElementById('feedbackContato');
+
+    function mostrarAviso(tipo, texto) {
+      feedbackContato.className = 'mensagem-feedback ' + tipo;
+      feedbackContato.textContent = texto;
+    }
+
+    formContato.addEventListener('submit', function (evento) {
+      evento.preventDefault();
+
+      const nome = document.getElementById('contatoNome').value.trim();
+      const email = document.getElementById('contatoEmail').value.trim();
+      const assunto = document.getElementById('contatoAssunto').value.trim();
+      const mensagem = document.getElementById('contatoMensagem').value.trim();
+
+      if (!nome || !email || !assunto || !mensagem) {
+        mostrarAviso('erro', 'Por favor, preencha todos os campos antes de enviar.');
+        return;
+      }
+
+      if (!email.includes('@') || !email.includes('.')) {
+        mostrarAviso('erro', 'Informe um endereço de e-mail válido.');
+        return;
+      }
+
+      let mensagens = [];
+      try {
+        const salvo = localStorage.getItem('educaif_mensagens');
+        mensagens = salvo ? JSON.parse(salvo) : [];
+      } catch (erro) {
+        mensagens = [];
+      }
+
+      mensagens.push({
+        nome: nome,
+        email: email,
+        assunto: assunto,
+        mensagem: mensagem,
+        data: new Date().toLocaleString('pt-BR')
+      });
+
+      localStorage.setItem('educaif_mensagens', JSON.stringify(mensagens));
+
+      formContato.reset();
+      mostrarAviso(
+        'sucesso',
+        'Obrigado, ' + nome + '! Sua mensagem sobre "' + assunto + '" foi enviada com sucesso.'
+      );
+    });
+
+    function checarLogin() {
+      const acoesDesktop = document.getElementById('acoesHeaderDesktop');
+      const acoesMobile = document.getElementById('acoesHeaderMobile');
+      const salvo = localStorage.getItem('educaif_usuario_logado');
+
+      if (!salvo) {
+        return;
+      }
+
+      try {
+        const usuario = JSON.parse(salvo);
+        if (!usuario || !usuario.nome) {
+          return;
+        }
+
+        const primeiroNome = usuario.nome.trim().split(' ')[0];
+        const html =
+          '<span class="usuario-saudacao">Olá, ' + primeiroNome + '</span>' +
+          '<button type="button" class="btn-sair" onclick="sair()">Sair</button>';
+
+        acoesDesktop.innerHTML = html;
+        acoesMobile.innerHTML = html;
+      } catch (erro) {
+        localStorage.removeItem('educaif_usuario_logado');
+      }
+    }
+
+    function sair() {
+      localStorage.removeItem('educaif_usuario_logado');
+      window.location.reload();
+    }
+
+    checarLogin();
+  </script>
+</body>
+</html>

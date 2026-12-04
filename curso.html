@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do Curso — EducaIF</title>
+  <link rel="icon" type="image/png" href="Referencias/imagens/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --laranja: #F68C22;
+      --laranja-claro: #FAAE63;
+      --laranja-escuro: #EA8826;
+      --azul: #0462C5;
+      --azul-hover: #5255BE;
+      --perigo: #FF0000;
+      --sucesso: #62D738;
+      --titulo: #282828;
+      --texto: #302F2F;
+      --cinza: #EAE8E8;
+      --branco: #FFFFFF;
+      --preto: #000000;
+      --fonte: 'Montserrat', Arial, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--fonte);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--texto);
+      background-color: var(--branco);
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: var(--fonte);
+      cursor: pointer;
+    }
+
+    .container {
+      width: 84%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--titulo);
+    }
+
+    h2 {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--titulo);
+    }
+
+    h3 {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--titulo);
+    }
+
+    .btn-primario {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 32px;
+      background-color: var(--laranja);
+      color: var(--titulo);
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-primario:hover {
+      background-color: var(--laranja-claro);
+    }
+
+    .btn-primario:active {
+      background-color: var(--laranja-escuro);
+    }
+
+    .btn-matriculado {
+      background-color: var(--azul);
+      color: var(--branco);
+    }
+
+    .btn-matriculado:hover {
+      background-color: var(--azul-hover);
+    }
+
+    .cabecalho {
+      background-color: var(--branco);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .cabecalho-conteudo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 84px;
+      padding: 12px 0;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-header {
+      height: 56px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .menu-desktop {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .menu-desktop a {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--titulo);
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .menu-desktop a:hover,
+    .menu-desktop a.ativo {
+      color: var(--azul);
+      border-bottom-color: var(--azul);
+    }
+
+    .acoes-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .acoes-header .btn-primario {
+      padding: 12px 34px;
+    }
+
+    .usuario-saudacao {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--titulo);
+    }
+
+    .btn-sair {
+      padding: 10px 18px;
+      background-color: var(--branco);
+      color: var(--azul);
+      border: 1.5px solid var(--azul);
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-sair:hover {
+      background-color: var(--azul);
+      color: var(--branco);
+    }
+
+    .btn-hamburguer {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background-color: transparent;
+      border: none;
+      color: var(--titulo);
+      padding: 4px;
+    }
+
+    .menu-mobile {
+      display: none;
+      background-color: var(--branco);
+      border-top: 1px solid var(--cinza);
+      padding: 16px 5% 24px;
+    }
+
+    .menu-mobile.aberto {
+      display: block;
+    }
+
+    .menu-mobile-lista {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .menu-mobile-lista a {
+      display: block;
+      padding: 12px 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--titulo);
+      border-bottom: 1px solid var(--cinza);
+    }
+
+    .menu-mobile-lista a.ativo {
+      color: var(--azul);
+    }
+
+    .menu-mobile-acoes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-mobile-acoes .btn-primario,
+    .menu-mobile-acoes .btn-sair {
+      width: 100%;
+    }
+
+    .secao-banner-curso {
+      padding: 40px 0 44px;
+    }
+
+    .banner-curso {
+      background-color: var(--laranja-claro);
+      border-radius: 4px;
+      padding: 46px 56px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .curso-breadcrumb {
+      font-size: 13px;
+      font-weight: 500;
+      color: #4A3820;
+      margin-bottom: 10px;
+    }
+
+    .curso-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .curso-categoria-label {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 500;
+      color: #4A3820;
+      margin-bottom: 8px;
+    }
+
+    .banner-curso-texto h1 {
+      color: var(--preto);
+      margin-bottom: 16px;
+    }
+
+    .banner-curso-resumo {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--preto);
+      margin-bottom: 24px;
+    }
+
+    .banner-curso-meta {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--preto);
+    }
+
+    .banner-curso-imagem {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 6px;
+      background-color: var(--cinza);
+    }
+
+    .secao-detalhes-curso {
+      padding-bottom: 80px;
+    }
+
+    .detalhes-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .bloco-curso {
+      margin-bottom: 40px;
+    }
+
+    .bloco-curso:last-child {
+      margin-bottom: 0;
+    }
+
+    .bloco-curso h2 {
+      margin-bottom: 14px;
+    }
+
+    .sobre-texto {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--texto);
+    }
+
+    .video-container-16x9 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--preto);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--cinza);
+    }
+
+    .video-container-16x9 iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-link-externo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--azul);
+    }
+
+    .video-link-externo:hover {
+      text-decoration: underline;
+    }
+
+    .aviso-local {
+      display: none;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #5C5C5C;
+    }
+
+    .lista-aprendizado {
+      list-style: disc;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lista-aprendizado li {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--texto);
+    }
+
+    .modulos-subtitulo {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--texto);
+      margin-bottom: 16px;
+    }
+
+    .modulos-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modulo-item {
+      border-radius: 4px;
+      overflow: hidden;
+      background-color: var(--branco);
+    }
+
+    .modulo-cabecalho {
+      width: 100%;
+      background-color: var(--laranja-claro);
+      border: none;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--preto);
+      transition: background-color 0.2s ease;
+    }
+
+    .modulo-cabecalho:hover {
+      background-color: var(--laranja);
+    }
+
+    .modulo-seta {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .modulo-item.aberto .modulo-seta {
+      transform: rotate(180deg);
+    }
+
+    .modulo-conteudo {
+      display: none;
+      padding: 16px 22px 18px;
+      background-color: #FFF8F0;
+      border: 1px solid #F6D2AA;
+      border-top: none;
+    }
+
+    .modulo-item.aberto .modulo-conteudo {
+      display: block;
+    }
+
+    .modulo-aulas {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modulo-aulas li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--texto);
+    }
+
+    .aula-icone {
+      color: var(--azul);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .coluna-lateral {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .card-info-curso {
+      background-color: var(--cinza);
+      border-radius: 6px;
+      padding: 28px 26px;
+    }
+
+    .card-info-curso h3 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .info-curso-lista {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .info-curso-lista li {
+      font-size: 15px;
+      color: var(--titulo);
+    }
+
+    .card-info-curso .btn-primario {
+      width: 100%;
+    }
+
+    .feedback-matricula {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.45;
+      background-color: #EAFAEA;
+      border: 1px solid var(--sucesso);
+      color: #1F5712;
+    }
+
+    .feedback-matricula.visivel {
+      display: block;
+    }
+
+    .btn-cancelar-matricula {
+      display: none;
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px 14px;
+      background-color: transparent;
+      border: 1px solid #999;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--texto);
+    }
+
+    .btn-cancelar-matricula.visivel {
+      display: block;
+    }
+
+    .btn-cancelar-matricula:hover {
+      border-color: var(--perigo);
+      color: var(--perigo);
+    }
+
+    .bloco-instrutor h2 {
+      margin-bottom: 20px;
+    }
+
+    .instrutor-perfil {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .instrutor-avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background-color: var(--cinza);
+      color: var(--azul);
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .instrutor-nome {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--titulo);
+      margin-bottom: 2px;
+    }
+
+    .instrutor-area {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--azul);
+      margin-bottom: 8px;
+    }
+
+    .instrutor-bio {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--texto);
+    }
+
+    .rodape {
+      background-color: var(--titulo);
+      color: var(--branco);
+      padding: 56px 0;
+    }
+
+    .rodape-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .rodape-marca {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .logo-footer {
+      width: 170px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .rodape-slogan {
+      font-size: 14px;
+      color: var(--cinza);
+      max-width: 220px;
+    }
+
+    .rodape-bloco-titulo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--branco);
+      margin-bottom: 14px;
+    }
+
+    .rodape-canais {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .canal-icone {
+      width: 48px;
+      height: 48px;
+      background-color: var(--branco);
+      color: var(--titulo);
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .canal-icone:hover {
+      background-color: var(--laranja);
+      color: var(--branco);
+    }
+
+    .rodape-redes {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rede-icone {
+      width: 40px;
+      height: 40px;
+      background-color: var(--branco);
+      color: var(--titulo);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .rede-icone:hover {
+      background-color: var(--laranja);
+      color: var(--branco);
+    }
+
+    .rodape-links {
+      list-style: disc;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .rodape-links a {
+      font-size: 14px;
+      color: var(--cinza);
+      transition: color 0.2s ease;
+    }
+
+    .rodape-links a:hover {
+      color: var(--laranja);
+    }
+
+    .btn-suporte {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background-color: var(--branco);
+      color: var(--titulo);
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-suporte:hover {
+      background-color: var(--cinza);
+    }
+
+    .sub-rodape {
+      background-color: var(--branco);
+      padding: 20px 16px;
+      text-align: center;
+      border-top: 1px solid var(--cinza);
+    }
+
+    .sub-rodape-conteudo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-subrodape {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .sub-rodape p {
+      font-size: 13px;
+      color: var(--texto);
+    }
+
+    @media (max-width: 1024px) {
+      .container {
+        width: 90%;
+      }
+
+      .menu-desktop {
+        gap: 24px;
+      }
+
+      .banner-curso {
+        padding: 36px 36px;
+        gap: 28px;
+      }
+
+      .banner-curso-texto h1 {
+        font-size: 34px;
+      }
+
+      .detalhes-grid {
+        gap: 36px;
+      }
+
+      .rodape-grid {
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: 90%;
+      }
+
+      .cabecalho-conteudo {
+        min-height: 70px;
+      }
+
+      .logo-header {
+        height: 40px;
+      }
+
+      .menu-desktop,
+      .acoes-header {
+        display: none;
+      }
+
+      .btn-hamburguer {
+        display: inline-flex;
+      }
+
+      .secao-banner-curso {
+        padding: 24px 0 32px;
+      }
+
+      .banner-curso {
+        grid-template-columns: 1fr;
+        padding: 28px 24px;
+        gap: 24px;
+      }
+
+      .banner-curso-texto h1 {
+        font-size: 30px;
+      }
+
+      .banner-curso-resumo {
+        font-size: 16px;
+      }
+
+      .detalhes-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .secao-detalhes-curso {
+        padding-bottom: 56px;
+      }
+
+      .rodape {
+        padding: 44px 0;
+      }
+
+      .rodape-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 32px;
+      }
+
+      .rodape-marca {
+        align-items: center;
+      }
+
+      .rodape-canais,
+      .rodape-redes {
+        justify-content: center;
+      }
+
+      .rodape-links {
+        display: inline-flex;
+        text-align: left;
+        margin: 0 auto 24px;
+      }
+
+      .rodape-coluna-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .banner-curso {
+        padding: 24px 18px;
+      }
+
+      .banner-curso-texto h1 {
+        font-size: 26px;
+      }
+
+      .banner-curso-resumo {
+        font-size: 15px;
+      }
+
+      .modulo-cabecalho {
+        padding: 15px 16px;
+        font-size: 15px;
+      }
+
+      .modulo-conteudo {
+        padding: 14px 16px;
+      }
+
+      .instrutor-perfil {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo-link" aria-label="Página inicial do EducaIF">
+        <img
+          src="Referencias/imagens/logo-educaIF-horizontal-color.png"
+          alt="EducaIF — Ambiente Virtual de Aprendizagem"
+          class="logo-header"
+        >
+      </a>
+
+      <nav aria-label="Menu principal">
+        <ul class="menu-desktop">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="cursos.html" class="ativo">Cursos</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="sobre.html#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="acoes-header" id="acoesHeaderDesktop">
+        <a href="login.html" class="btn-primario">Entrar</a>
+      </div>
+
+      <button
+        type="button"
+        class="btn-hamburguer"
+        id="btnMenuMobile"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="menuMobile"
+      >
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="menu-mobile" id="menuMobile" aria-label="Menu mobile">
+      <ul class="menu-mobile-lista">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="cursos.html" class="ativo">Cursos</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="sobre.html#contato">Contato</a></li>
+      </ul>
+      <div class="menu-mobile-acoes" id="acoesHeaderMobile">
+        <a href="login.html" class="btn-primario">Entrar</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="secao-banner-curso" aria-labelledby="cursoTitulo">
+      <div class="container">
+        <div class="banner-curso">
+          <div class="banner-curso-texto">
+            <p class="curso-breadcrumb">
+              <a href="index.html">Início</a> / <a href="cursos.html">Cursos</a> / <span id="breadcrumbCurso">Curso</span>
+            </p>
+            <span class="curso-categoria-label" id="cursoCategoria">Tecnologia</span>
+            <h1 id="cursoTitulo">Carregando curso...</h1>
+            <p class="banner-curso-resumo" id="cursoResumo"></p>
+            <p class="banner-curso-meta" id="cursoMetaBanner"></p>
+          </div>
+
+          <img
+            src="imagens/curso-1-yt.jpg"
+            alt="Capa do curso"
+            class="banner-curso-imagem"
+            id="cursoImagem"
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-detalhes-curso">
+      <div class="container">
+        <div class="detalhes-grid">
+          <div>
+            <article class="bloco-curso">
+              <h2>Assista ao curso</h2>
+              <div class="video-container-16x9">
+                <iframe
+                  id="cursoPlayerYoutube"
+                  src=""
+                  title="Player do curso no YouTube"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <a
+                href="#"
+                id="linkYoutubeExterno"
+                class="video-link-externo"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Assistir no YouTube</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+              <p id="avisoProtocoloLocal" class="aviso-local">
+                Se o player não reproduzir ao abrir diretamente do computador, use um servidor local ou clique em "Assistir no YouTube".
+              </p>
+            </article>
+
+            <article class="bloco-curso">
+              <h2>Sobre o curso</h2>
+              <p class="sobre-texto" id="cursoSobre"></p>
+            </article>
+
+            <article class="bloco-curso">
+              <h2>O que você vai aprender</h2>
+              <ul class="lista-aprendizado" id="cursoAprendizado"></ul>
+            </article>
+
+            <article class="bloco-curso">
+              <h2>Conteúdo do curso</h2>
+              <p class="modulos-subtitulo" id="cursoQtdModulos">3 módulos</p>
+              <div class="modulos-lista" id="cursoModulos"></div>
+            </article>
+          </div>
+
+          <aside class="coluna-lateral">
+            <div class="card-info-curso">
+              <h3>Informações do curso</h3>
+              <ul class="info-curso-lista">
+                <li><strong>Carga horária:</strong> <span id="infoCarga"></span></li>
+                <li><strong>Nível:</strong> <span id="infoNivel"></span></li>
+                <li><strong>Modalidade:</strong> <span id="infoModalidade"></span></li>
+                <li><strong>Conteúdo:</strong> <span id="infoConteudo"></span></li>
+              </ul>
+
+              <button type="button" class="btn-primario" id="btnMatricular">Matricular-se</button>
+
+              <div class="feedback-matricula" id="feedbackMatricula" role="status"></div>
+              <button type="button" class="btn-cancelar-matricula" id="btnCancelarMatricula">
+                Cancelar matrícula
+              </button>
+            </div>
+
+            <div class="bloco-instrutor">
+              <h2>Conheça o instrutor</h2>
+              <div class="instrutor-perfil">
+                <div class="instrutor-avatar" id="instrutorIniciais" aria-hidden="true">IF</div>
+                <div>
+                  <p class="instrutor-nome" id="instrutorNome"></p>
+                  <p class="instrutor-area" id="instrutorArea"></p>
+                  <p class="instrutor-bio" id="instrutorBio"></p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-grid">
+      <div class="rodape-marca">
+        <img
+          src="Referencias/imagens/logo-educaIF-vertical-white.png"
+          alt="EducaIF — Ambiente Virtual de Aprendizagem"
+          class="logo-footer"
+        >
+        <p class="rodape-slogan">Nossa escola, educação para todos...</p>
+      </div>
+
+      <div>
+        <h3 class="rodape-bloco-titulo">Fale conosco</h3>
+        <div class="rodape-canais">
+          <a href="sobre.html#contato" class="canal-icone" aria-label="Enviar e-mail pelo formulário de contato" title="E-mail">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </a>
+          <a href="sobre.html#contato" class="canal-icone" aria-label="Atendimento telefônico" title="Telefone">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </a>
+          <a href="sobre.html#contato" class="canal-icone" aria-label="Enviar mensagem" title="Mensagem">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </a>
+        </div>
+
+        <h3 class="rodape-bloco-titulo">Siga nossas redes</h3>
+        <div class="rodape-redes">
+          <a href="sobre.html#contato" class="rede-icone" aria-label="Instagram do EducaIF" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="sobre.html#contato" class="rede-icone" aria-label="Facebook do EducaIF" title="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+          <a href="sobre.html#contato" class="rede-icone" aria-label="LinkedIn do EducaIF" title="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+          <a href="sobre.html#contato" class="rede-icone" aria-label="YouTube do EducaIF" title="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="rodape-coluna-links">
+        <h3 class="rodape-bloco-titulo">Links importantes</h3>
+        <ul class="rodape-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="cursos.html">Catálogo de cursos</a></li>
+          <li><a href="sobre.html">Sobre a EducaIF</a></li>
+          <li><a href="login.html">Acessar minha conta</a></li>
+        </ul>
+
+        <a href="sobre.html#contato" class="btn-suporte">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+          </svg>
+          <span>Falar com suporte</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sub-rodape">
+    <div class="sub-rodape-conteudo">
+      <img
+        src="Referencias/imagens/logo-educaIF-horizontal-color.png"
+        alt="EducaIF"
+        class="logo-subrodape"
+      >
+      <p>Todos os direitos reservados</p>
+    </div>
+  </div>
+
+  <script>
+    const cursos = [
+      {
+        id: 1,
+        categoria: 'Tecnologia',
+        titulo: 'Introdução ao HTML | Criando uma Página Web | Parte 1',
+        resumo: 'Aprenda o que é HTML, como criar um arquivo HTML, sua estrutura básica e como abrir sua primeira página web no navegador.',
+        cargaHoraria: '20 min (19 min 43 s)',
+        nivel: 'Iniciante',
+        modalidade: 'Online (YouTube)',
+        imagem: 'imagens/curso-1-yt.jpg',
+        youtubeId: 'ws3ZyHMjIDY',
+        youtubeUrl: 'https://youtu.be/ws3ZyHMjIDY?si=60ZGV6WWbgHk_qBQ',
+        sobre: 'Primeiro vídeo da série Introdução ao HTML do canal Senhor Programador. Aborda o que é o HTML, a criação do primeiro arquivo HTML no VS Code, a estrutura básica de um documento web e como visualizar a página no navegador utilizando também a extensão Live Server.',
+        aprendizado: [
+          'Compreender o que é o HTML e seu papel na criação de páginas web',
+          'Criar um arquivo HTML e escrever sua estrutura básica',
+          'Abrir e testar um arquivo HTML diretamente no navegador',
+          'Instalar a extensão Live Server no VS Code e entender a nova URL'
+        ],
+        modulos: [
+          {
+            titulo: 'Módulo 1 — Introdução e Conceitos Iniciais',
+            aulas: [
+              '00:00 — Introdução à série Introdução ao HTML',
+              '00:28 — O que é o HTML'
+            ]
+          },
+          {
+            titulo: 'Módulo 2 — Estrutura Básica do Arquivo HTML',
+            aulas: [
+              '01:14 — Criando um arquivo HTML',
+              '03:08 — Estrutura básica do arquivo HTML'
+            ]
+          },
+          {
+            titulo: 'Módulo 3 — Execução no Navegador e Live Server',
+            aulas: [
+              '08:24 — Como abrir um arquivo HTML no navegador',
+              '12:45 — Instalando extensão Live Server',
+              '15:00 — Entendendo a nova URL e encerramento (19:07)'
+            ]
+          }
+        ],
+        instrutor: {
+          nome: 'Senhor Programador',
+          iniciais: 'SP',
+          area: 'Canal no YouTube — Ciência e Tecnologia',
+          bio: 'Conteúdo ministrado pelo canal Senhor Programador (material de apoio e código de exemplo disponibilizados no repositório GitHub citado na descrição do vídeo).'
+        }
+      },
+      {
+        id: 2,
+        categoria: 'Educação',
+        titulo: 'Aula 1 — Metodologias Ativas de Aprendizagem',
+        resumo: 'Aula introdutória do curso Metodologias Ativas de Ensino Aprendizagem, produzida pelo núcleo LINC Digital (Edital Nº 2/2020/PROEX).',
+        cargaHoraria: '9 min (8 min 42 s)',
+        nivel: 'Iniciante',
+        modalidade: 'Online (YouTube)',
+        imagem: 'imagens/curso-2-yt.jpg',
+        youtubeId: 'Jporu1t6BN4',
+        youtubeUrl: 'https://youtu.be/Jporu1t6BN4?si=8zmtyk3ynjE2yddE',
+        sobre: 'Aula 1 do curso Metodologias Ativas de Ensino Aprendizagem. Projeto vinculado ao Edital Nº 2/2020/PROEX, da Escola de Extensão para Criação de Núcleos de Produção de Conteúdos Digitais, voltado ao apoio às atividades de ensino e cursos de extensão não presenciais.',
+        aprendizado: [
+          'Acompanhar a aula inicial sobre Metodologias Ativas de Aprendizagem',
+          'Conhecer a iniciativa do núcleo de produção de conteúdos digitais (Edital Nº 2/2020/PROEX)',
+          'Compreender a proposta do curso de extensão em formato não presencial'
+        ],
+        modulos: [
+          {
+            titulo: 'Módulo 1 — Aula 1: Metodologias Ativas de Aprendizagem',
+            aulas: [
+              '00:00 a 08:42 — Apresentação integral da Aula 1 (o vídeo original não possui subdivisão em capítulos na descrição)'
+            ]
+          }
+        ],
+        instrutor: {
+          nome: 'LINC Digital',
+          iniciais: 'LD',
+          area: 'Canal no YouTube — Extensão e Conteúdos Digitais',
+          bio: 'Conteúdo publicado pelo canal LINC Digital no âmbito do Edital Nº 2/2020/PROEX (nome individual do instrutor não informado na descrição do vídeo).'
+        }
+      },
+      {
+        id: 3,
+        categoria: 'Gestão',
+        titulo: 'Treinamento de Metodologias Ágeis — XP, Scrum, Lean e Kanban',
+        resumo: 'Primeiro vídeo do treinamento gratuito da Synergyc sobre métodos ágeis, apresentando XP, Scrum, Lean e Kanban.',
+        cargaHoraria: '3 min (2 min 25 s)',
+        nivel: 'Iniciante',
+        modalidade: 'Online (YouTube)',
+        imagem: 'imagens/curso-3-yt.jpg',
+        youtubeId: 'qYap9iIYmX4',
+        youtubeUrl: 'https://youtu.be/qYap9iIYmX4?si=TsRQ2F9NaMAZuXek',
+        sobre: 'Primeiro vídeo do treinamento gratuito de Metodologias Ágeis fornecido pela Synergyc. Apresenta a estrutura completa dos módulos do treinamento envolvendo Manifesto Ágil, XP (Extreme Programming), Scrum, Lean, Lean Startup, MVP e Método Kanban.',
+        aprendizado: [
+          'Manifesto Ágil, Foco no Resultado, XP, Programação em Par e Testes Automatizados',
+          'Ciclos de Entregas, Melhoria Contínua, Scrum, Cerimônias e Sprints',
+          'Planejamentos Curtos, Tarefas Recorrentes, Lean, Lean Startup e MVP',
+          'Método Kanban, Kanban em Escala, Modelo de Maturidade Kanban e Business Agility'
+        ],
+        modulos: [
+          {
+            titulo: 'Módulo 1 — Manifesto Ágil e XP',
+            aulas: [
+              'Manifesto Ágil e Foco no Resultado',
+              'XP — Extreme Programming, Programação em Par e Testes Automatizados'
+            ]
+          },
+          {
+            titulo: 'Módulo 2 — Scrum e Melhoria Contínua',
+            aulas: [
+              'Ciclos de Entregas e Melhoria Contínua',
+              'Scrum, Cerimônias do Scrum e Sprints do Scrum'
+            ]
+          },
+          {
+            titulo: 'Módulo 3 — Lean, Lean Startup e MVP',
+            aulas: [
+              'Planejamentos Curtos e Tarefas Recorrentes',
+              'Lean, Lean Startup e MVP'
+            ]
+          },
+          {
+            titulo: 'Módulo 4 — Método Kanban e Maturidade',
+            aulas: [
+              'Eficácia e Eficiência em Projetos, Produtos ou Serviços',
+              'Método Kanban, Kanban em Escala e Modelo de Maturidade Kanban'
+            ]
+          },
+          {
+            titulo: 'Módulo 5 — Princípios Ágeis e Business Agility',
+            aulas: [
+              'Princípios Ágeis, Paradigma e Business Agility'
+            ]
+          }
+        ],
+        instrutor: {
+          nome: 'Pedro Luiz Martins Cruz (Synergyc)',
+          iniciais: 'PC',
+          area: 'Professor pela Kanban University — Synergyc',
+          bio: 'Instrutor pela Kanban University com mais de 10 anos de experiência na aplicação de métodos ágeis, responsável pelo treinamento online gratuito da Synergyc.'
+        }
+      }
+    ];
+
+    const btnMenuMobile = document.getElementById('btnMenuMobile');
+    const menuMobile = document.getElementById('menuMobile');
+
+    btnMenuMobile.addEventListener('click', function () {
+      const aberto = menuMobile.classList.toggle('aberto');
+      btnMenuMobile.setAttribute('aria-expanded', String(aberto));
+      btnMenuMobile.setAttribute('aria-label', aberto ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 768 && menuMobile.classList.contains('aberto')) {
+        menuMobile.classList.remove('aberto');
+        btnMenuMobile.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function pegarIdCurso() {
+      const params = new URLSearchParams(window.location.search);
+      const id = Number(params.get('id'));
+      return id >= 1 && id <= cursos.length ? id : 1;
+    }
+
+    const cursoAtual = cursos.find(function (c) {
+      return c.id === pegarIdCurso();
+    }) || cursos[0];
+
+    function montarCurso(curso) {
+      document.title = curso.titulo + ' — EducaIF';
+
+      document.getElementById('breadcrumbCurso').textContent = curso.titulo;
+      document.getElementById('cursoCategoria').textContent = curso.categoria;
+      document.getElementById('cursoTitulo').textContent = curso.titulo;
+      document.getElementById('cursoResumo').textContent = curso.resumo;
+      document.getElementById('cursoMetaBanner').textContent =
+        curso.cargaHoraria + '  •  ' + curso.nivel + '  •  ' + curso.modalidade;
+
+      const img = document.getElementById('cursoImagem');
+      img.src = curso.imagem;
+      img.alt = 'Capa do curso ' + curso.titulo;
+
+      const player = document.getElementById('cursoPlayerYoutube');
+      player.src = 'https://www.youtube.com/embed/' + curso.youtubeId + '?rel=0';
+      player.title = 'Vídeo do curso: ' + curso.titulo;
+
+      const linkExterno = document.getElementById('linkYoutubeExterno');
+      linkExterno.href = curso.youtubeUrl;
+
+      if (window.location.protocol === 'file:') {
+        document.getElementById('avisoProtocoloLocal').style.display = 'block';
+      }
+
+      document.getElementById('cursoSobre').textContent = curso.sobre;
+
+      document.getElementById('cursoAprendizado').innerHTML = curso.aprendizado
+        .map(function (item) {
+          return '<li>' + item + '</li>';
+        })
+        .join('');
+
+      const qtdModulos = curso.modulos.length === 1 ? '1 módulo' : curso.modulos.length + ' módulos';
+      document.getElementById('cursoQtdModulos').textContent = qtdModulos;
+
+      const modulosEl = document.getElementById('cursoModulos');
+      modulosEl.innerHTML = curso.modulos
+        .map(function (modulo, i) {
+          const aberto = i === 0 ? ' aberto' : '';
+          const expandido = i === 0 ? 'true' : 'false';
+          const aulas = modulo.aulas
+            .map(function (aula) {
+              return (
+                '<li>' +
+                  '<svg class="aula-icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                    '<polyline points="9 11 12 14 22 4"></polyline>' +
+                    '<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>' +
+                  '</svg>' +
+                  '<span>' + aula + '</span>' +
+                '</li>'
+              );
+            })
+            .join('');
+
+          return (
+            '<div class="modulo-item' + aberto + '">' +
+              '<button type="button" class="modulo-cabecalho" aria-expanded="' + expandido + '">' +
+                '<span>' + modulo.titulo + '</span>' +
+                '<svg class="modulo-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                  '<polyline points="6 9 12 15 18 9"></polyline>' +
+                '</svg>' +
+              '</button>' +
+              '<div class="modulo-conteudo">' +
+                '<ul class="modulo-aulas">' + aulas + '</ul>' +
+              '</div>' +
+            '</div>'
+          );
+        })
+        .join('');
+
+      document.getElementById('infoCarga').textContent = curso.cargaHoraria;
+      document.getElementById('infoNivel').textContent = curso.nivel;
+      document.getElementById('infoModalidade').textContent = curso.modalidade;
+      document.getElementById('infoConteudo').textContent = qtdModulos;
+
+      document.getElementById('instrutorIniciais').textContent = curso.instrutor.iniciais;
+      document.getElementById('instrutorNome').textContent = curso.instrutor.nome;
+      document.getElementById('instrutorArea').textContent = curso.instrutor.area;
+      document.getElementById('instrutorBio').textContent = curso.instrutor.bio;
+
+      ativarModulos();
+    }
+
+    function ativarModulos() {
+      const botoes = document.querySelectorAll('.modulo-cabecalho');
+      botoes.forEach(function (botao) {
+        botao.addEventListener('click', function () {
+          const item = botao.parentElement;
+          const aberto = item.classList.toggle('aberto');
+          botao.setAttribute('aria-expanded', String(aberto));
+        });
+      });
+    }
+
+    const btnMatricular = document.getElementById('btnMatricular');
+    const btnCancelarMatricula = document.getElementById('btnCancelarMatricula');
+    const feedbackMatricula = document.getElementById('feedbackMatricula');
+
+    function lerMatriculas() {
+      try {
+        const salvo = localStorage.getItem('educaif_matriculas');
+        return salvo ? JSON.parse(salvo) : [];
+      } catch (erro) {
+        return [];
+      }
+    }
+
+    function gravarMatriculas(lista) {
+      localStorage.setItem('educaif_matriculas', JSON.stringify(lista));
+    }
+
+    function usuarioAtual() {
+      try {
+        const salvo = localStorage.getItem('educaif_usuario_logado');
+        return salvo ? JSON.parse(salvo) : null;
+      } catch (erro) {
+        return null;
+      }
+    }
+
+    function atualizarMatricula() {
+      const matriculas = lerMatriculas();
+      const matriculado = matriculas.includes(cursoAtual.id);
+      const usuario = usuarioAtual();
+
+      if (matriculado) {
+        btnMatricular.textContent = 'Matriculado ✓';
+        btnMatricular.classList.add('btn-matriculado');
+        btnCancelarMatricula.classList.add('visivel');
+
+        const nome = usuario && usuario.nome ? usuario.nome.trim().split(' ')[0] : 'Estudante';
+        feedbackMatricula.textContent =
+          'Parabéns, ' + nome + '! Sua matrícula em "' + cursoAtual.titulo + '" foi confirmada.';
+        feedbackMatricula.classList.add('visivel');
+      } else {
+        btnMatricular.textContent = 'Matricular-se';
+        btnMatricular.classList.remove('btn-matriculado');
+        btnCancelarMatricula.classList.remove('visivel');
+        feedbackMatricula.classList.remove('visivel');
+        feedbackMatricula.textContent = '';
+      }
+    }
+
+    btnMatricular.addEventListener('click', function () {
+      const matriculas = lerMatriculas();
+      if (!matriculas.includes(cursoAtual.id)) {
+        matriculas.push(cursoAtual.id);
+        gravarMatriculas(matriculas);
+      }
+      atualizarMatricula();
+    });
+
+    btnCancelarMatricula.addEventListener('click', function () {
+      const matriculas = lerMatriculas().filter(function (id) {
+        return id !== cursoAtual.id;
+      });
+      gravarMatriculas(matriculas);
+      atualizarMatricula();
+    });
+
+    function checarLogin() {
+      const acoesDesktop = document.getElementById('acoesHeaderDesktop');
+      const acoesMobile = document.getElementById('acoesHeaderMobile');
+      const usuario = usuarioAtual();
+
+      if (!usuario || !usuario.nome) {
+        return;
+      }
+
+      const primeiroNome = usuario.nome.trim().split(' ')[0];
+      const html =
+        '<span class="usuario-saudacao">Olá, ' + primeiroNome + '</span>' +
+        '<button type="button" class="btn-sair" onclick="sair()">Sair</button>';
+
+      acoesDesktop.innerHTML = html;
+      acoesMobile.innerHTML = html;
+    }
+
+    function sair() {
+      localStorage.removeItem('educaif_usuario_logado');
+      window.location.reload();
+    }
+
+    montarCurso(cursoAtual);
+    atualizarMatricula();
+    checarLogin();
+  </script>
+</body>
+</html>

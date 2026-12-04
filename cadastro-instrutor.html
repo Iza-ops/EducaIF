@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Instrutor — EducaIF</title>
+  <link rel="icon" type="image/png" href="Referencias/imagens/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --laranja: #F68C22;
+      --laranja-claro: #FAAE63;
+      --laranja-escuro: #EA8826;
+      --azul: #0462C5;
+      --perigo: #FF0000;
+      --sucesso: #62D738;
+      --titulo: #282828;
+      --texto: #302F2F;
+      --cinza: #EAE8E8;
+      --branco: #FFFFFF;
+      --preto: #000000;
+      --fonte: 'Montserrat', Arial, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--fonte);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--texto);
+      background-color: var(--branco);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input {
+      font-family: var(--fonte);
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 1040px;
+      background-color: var(--branco);
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      min-height: 680px;
+    }
+
+    .auth-painel-marca {
+      background-color: var(--cinza);
+      padding: 48px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .auth-logo-link {
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+
+    .auth-logo {
+      width: 245px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .auth-painel-marca h2 {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--preto);
+      margin-bottom: 8px;
+    }
+
+    .auth-painel-marca p {
+      font-size: 14px;
+      color: var(--texto);
+    }
+
+    .auth-painel-form {
+      background-color: var(--branco);
+      padding: 36px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .auth-cabecalho {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .auth-cabecalho h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--preto);
+      margin-bottom: 6px;
+    }
+
+    .auth-cabecalho p {
+      font-size: 14px;
+      color: var(--texto);
+    }
+
+    .perfil-seletor {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 340px;
+      margin: 0 auto 22px;
+      width: 100%;
+    }
+
+    .perfil-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 12px;
+      border: 1.5px solid #D0D0D0;
+      border-radius: 4px;
+      background-color: var(--branco);
+      color: var(--preto);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      text-align: center;
+    }
+
+    .perfil-card:hover {
+      border-color: var(--azul);
+    }
+
+    .perfil-card.ativo {
+      border-color: var(--azul);
+      border-width: 2px;
+      background-color: #F4F8FD;
+    }
+
+    .perfil-card span {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .campo-grupo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .campo-grupo label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--preto);
+    }
+
+    .campo-controle {
+      width: 100%;
+      height: 44px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: var(--texto);
+      background-color: var(--branco);
+      border: 1px solid #302F2F;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .campo-controle::placeholder {
+      color: #6E6E6E;
+    }
+
+    .campo-controle:focus {
+      border-color: var(--azul);
+      border-width: 1.5px;
+    }
+
+    .checkbox-termos {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--texto);
+      cursor: pointer;
+      margin: 2px 0;
+    }
+
+    .checkbox-termos input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--azul);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-primario {
+      width: 100%;
+      height: 46px;
+      background-color: var(--laranja);
+      color: var(--titulo);
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .btn-primario:hover {
+      background-color: var(--laranja-claro);
+    }
+
+    .btn-primario:active {
+      background-color: var(--laranja-escuro);
+    }
+
+    .mensagem-feedback {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .mensagem-feedback.erro {
+      display: block;
+      background-color: #FFF0F0;
+      border: 1px solid var(--perigo);
+      color: #A80000;
+    }
+
+    .mensagem-feedback.sucesso {
+      display: block;
+      background-color: #EAFAEA;
+      border: 1px solid var(--sucesso);
+      color: #1F5712;
+    }
+
+    .auth-rodape-links {
+      margin-top: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .link-azul {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--azul);
+    }
+
+    .link-azul:hover {
+      text-decoration: underline;
+    }
+
+    .link-voltar {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--azul);
+    }
+
+    .link-voltar:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 1024px) {
+      .auth-card {
+        max-width: 900px;
+      }
+
+      .auth-painel-form {
+        padding: 32px 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 0;
+        align-items: stretch;
+        justify-content: flex-start;
+      }
+
+      .auth-card {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+        align-content: start;
+      }
+
+      .auth-painel-marca {
+        padding: 32px 20px 28px;
+      }
+
+      .auth-logo {
+        width: 185px;
+        margin-bottom: 14px;
+      }
+
+      .auth-painel-marca h2 {
+        font-size: 24px;
+      }
+
+      .auth-painel-form {
+        padding: 30px 6% 40px;
+      }
+
+      .auth-cabecalho h1 {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .perfil-seletor {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="auth-card">
+    <section class="auth-painel-marca" aria-label="Boas-vindas ao EducaIF">
+      <a href="index.html" class="auth-logo-link" aria-label="Voltar para a página inicial do EducaIF">
+        <img
+          src="Referencias/imagens/logo-educaIF-vertical-color.png"
+          alt="EducaIF — Ambiente Virtual de Aprendizagem"
+          class="auth-logo"
+        >
+      </a>
+      <h2>Faça parte da EducaIF</h2>
+      <p>Aprenda ou compartilhe seu conhecimento</p>
+    </section>
+
+    <section class="auth-painel-form" aria-labelledby="tituloCadastroInstrutor">
+      <div class="auth-cabecalho">
+        <h1 id="tituloCadastroInstrutor">Crie sua conta</h1>
+        <p>Como deseja se cadastrar?</p>
+      </div>
+
+      <div class="perfil-seletor" role="navigation" aria-label="Tipo de cadastro">
+        <a href="cadastro-aluno.html" class="perfil-card" title="Ir para o cadastro de aluno">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="7" r="4"></circle>
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+          </svg>
+          <span>Aluno</span>
+        </a>
+
+        <div class="perfil-card ativo" aria-current="page">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="12" rx="1"></rect>
+            <circle cx="9" cy="9" r="2"></circle>
+            <path d="M6 21v-4a3 3 0 0 1 6 0v4"></path>
+            <line x1="14" y1="8" x2="18" y2="8"></line>
+            <line x1="14" y1="11" x2="18" y2="11"></line>
+          </svg>
+          <span>Instrutor</span>
+        </div>
+      </div>
+
+      <form class="auth-form" id="formCadastroInstrutor" novalidate>
+        <div class="campo-grupo">
+          <label for="instrutorNome">Nome completo</label>
+          <input
+            type="text"
+            id="instrutorNome"
+            class="campo-controle"
+            placeholder="Digite seu nome completo"
+            required
+          >
+        </div>
+
+        <div class="campo-grupo">
+          <label for="instrutorEmail">E-mail</label>
+          <input
+            type="email"
+            id="instrutorEmail"
+            class="campo-controle"
+            placeholder="Digite seu e-mail"
+            required
+          >
+        </div>
+
+        <div class="campo-grupo">
+          <label for="instrutorSenha">Senha</label>
+          <input
+            type="password"
+            id="instrutorSenha"
+            class="campo-controle"
+            placeholder="Crie uma senha"
+            required
+          >
+        </div>
+
+        <div class="campo-grupo">
+          <label for="instrutorConfirmarSenha">Confirmar senha</label>
+          <input
+            type="password"
+            id="instrutorConfirmarSenha"
+            class="campo-controle"
+            placeholder="Repita sua senha"
+            required
+          >
+        </div>
+
+        <label class="checkbox-termos">
+          <input type="checkbox" id="instrutorTermos">
+          <span>Aceito os termos de uso e privacidade.</span>
+        </label>
+
+        <div class="mensagem-feedback" id="feedbackCadastro" role="status"></div>
+
+        <button type="submit" class="btn-primario">Criar conta</button>
+      </form>
+
+      <div class="auth-rodape-links">
+        <a href="login.html" class="link-azul">Já tem uma conta? Entrar</a>
+        <a href="index.html" class="link-voltar">&larr; Voltar para o início</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const formCadastro = document.getElementById('formCadastroInstrutor');
+    const feedbackCadastro = document.getElementById('feedbackCadastro');
+
+    function mostrarAviso(tipo, texto) {
+      feedbackCadastro.className = 'mensagem-feedback ' + tipo;
+      feedbackCadastro.textContent = texto;
+    }
+
+    function lerUsuarios() {
+      try {
+        const salvo = localStorage.getItem('educaif_usuarios');
+        return salvo ? JSON.parse(salvo) : [];
+      } catch (erro) {
+        return [];
+      }
+    }
+
+    formCadastro.addEventListener('submit', function (evento) {
+      evento.preventDefault();
+
+      const nome = document.getElementById('instrutorNome').value.trim();
+      const email = document.getElementById('instrutorEmail').value.trim().toLowerCase();
+      const senha = document.getElementById('instrutorSenha').value;
+      const confirma = document.getElementById('instrutorConfirmarSenha').value;
+      const termos = document.getElementById('instrutorTermos').checked;
+
+      if (!nome || !email || !senha || !confirma) {
+        mostrarAviso('erro', 'Por favor, preencha todos os campos obrigatórios.');
+        return;
+      }
+
+      if (!email.includes('@') || !email.includes('.')) {
+        mostrarAviso('erro', 'Informe um endereço de e-mail válido.');
+        return;
+      }
+
+      if (senha.length < 6) {
+        mostrarAviso('erro', 'A senha deve conter pelo menos 6 caracteres.');
+        return;
+      }
+
+      if (senha !== confirma) {
+        mostrarAviso('erro', 'As senhas informadas não coincidem.');
+        return;
+      }
+
+      if (!termos) {
+        mostrarAviso('erro', 'É necessário aceitar os termos de uso e privacidade.');
+        return;
+      }
+
+      const usuarios = lerUsuarios();
+      const existe = usuarios.some(function (u) {
+        return u.email.toLowerCase() === email;
+      });
+
+      if (existe) {
+        mostrarAviso('erro', 'Este e-mail já está cadastrado. Tente fazer login.');
+        return;
+      }
+
+      usuarios.push({
+        nome: nome,
+        email: email,
+        senha: senha,
+        perfil: 'Instrutor'
+      });
+
+      localStorage.setItem('educaif_usuarios', JSON.stringify(usuarios));
+
+      mostrarAviso('sucesso', 'Conta de instrutor criada com sucesso! Redirecionando para o login...');
+      formCadastro.reset();
+
+      setTimeout(function () {
+        window.location.href = 'login.html';
+      }, 1100);
+    });
+  </script>
+</body>
+</html>
